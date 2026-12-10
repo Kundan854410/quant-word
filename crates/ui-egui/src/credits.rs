@@ -81,7 +81,7 @@ fn about_text(identity: crate::os_window::LaunchIdentity, commit: Option<&str>) 
             let commit = commit.filter(|value| !value.is_empty()).unwrap_or("unavailable");
             (
                 crate::os_window::name_for(identity).to_string(),
-                "A free, open-source word processor written from scratch in Rust.\nPart of the Crafting Apps from the ArtCraft team.".to_string(),
+                "A free, open-source word processor written in Rust.\nQuantWord by Quantrinity, part of the QuantCooks Suite.".to_string(),
                 format!("{version}\nCommit: {commit}"),
             )
         }
@@ -104,13 +104,14 @@ fn about_info_for(identity: crate::os_window::LaunchIdentity, commit: Option<&st
     if identity == crate::os_window::LaunchIdentity::NightlyV1 {
         return AboutInfo::new(name, blurb, version)
             .links([
-                AboutLink::new("getartcraft.com/apps/wordcraft".to_string(), "https://getartcraft.com/apps/wordcraft"),
-                AboutLink::new("Join us on Discord: discord.gg/artcraft".to_string(), "https://discord.gg/artcraft"),
-                AboutLink::new("Source code: github.com/storytold/wordcraft".to_string(), "https://github.com/storytold/wordcraft"),
+                AboutLink::new("Based on WordCraft: github.com/storytold/wordcraft".to_string(), "https://github.com/storytold/wordcraft"),
                 // Opens only after a click; nothing is collected or sent automatically.
                 AboutLink::new("Report a problem".to_string(), "https://github.com/storytold/wordcraft/issues"),
             ])
-            .built_with("MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.".to_string());
+            .built_with(
+                "MIT OR Apache-2.0. Copyright (c) 2026 Quantrinity. Based on WordCraft, copyright (c) 2026 ArtCraft Team and the WordCraft contributors."
+                    .to_string(),
+            );
     }
     AboutInfo::new(name, blurb, version)
         .links([

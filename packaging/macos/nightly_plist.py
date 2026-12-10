@@ -33,8 +33,8 @@ def render(template: bytes, version: str, commit: str) -> bytes:
     for key in ASSOCIATIONS:
         data.pop(key, None)
     data.update(
-        CFBundleDisplayName="WordCraft Nightly",
-        CFBundleName="WordCraft Nightly",
+        CFBundleDisplayName="QuantWord Nightly",
+        CFBundleName="QuantWord Nightly",
         CFBundleIdentifier=IDENTIFIER,
         CFBundleExecutable="WordCraft",
         CFBundleIconFile="wordcraft-nightly",

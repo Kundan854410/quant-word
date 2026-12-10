@@ -1,0 +1,76 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION - quant-word (QuantWord)
+=====================================================================
+QuantWord is a fork of WordCraft. All upstream open-source copyrights,
+licenses and notices (LICENSE-MIT, LICENSE-APACHE, NOTICE and ATTRIBUTION.md)
+are preserved intact.
+
+QuantWord is not affiliated with or endorsed by the ArtCraft Team,
+Learning Machines LLC or the WordCraft project.
+
+Upstream sources
+----------------
+- storytold/wordcraft (MIT OR Apache-2.0) [integration: hard-ui-fork]
+  Upstream URL: https://github.com/storytold/wordcraft
+  Copyright (c) 2026 ArtCraft Team and the WordCraft contributors.
+  Dual-licensed under the MIT License or the Apache License, Version 2.0
+  (see LICENSE-MIT and LICENSE-APACHE).
+
+- storytold/craft-libs -> quantrinitylab/quant-cooks-libs (MIT OR Apache-2.0)
+  [integration: dependency-fork]
+  Upstream URL: https://github.com/storytold/craft-libs
+  Fork URL: https://github.com/quantrinitylab/quant-cooks-libs
+  Cargo git dependencies in Cargo.toml and crates/ui-egui/Cargo.toml were
+  repointed to the fork at the same pinned revisions.
+
+Quantrinity modifications
+-------------------------
+Copyright (c) 2026 Quantrinity. Licensed under the same terms (MIT OR Apache-2.0).
+- User-facing product name changed to QuantWord in the macOS Info.plist
+  (stable bundle ID in.quantrinity.quantword), the Linux .desktop and
+  AppStream metainfo names, the Windows VERSIONINFO and MSI product name,
+  the About dialog and README.md.
+- Internal identifiers are unchanged in this pre-release: crate and binary
+  names, ai.storyteller.wordcraft application IDs and file names, the Nightly
+  channel identity, installer UpgradeCode, and the vendor/manufacturer
+  fields.
+
+Brand assets that MUST be replaced before release
+-------------------------------------------------
+docs/brand/ holds ArtCraft trademarks under docs/brand/LICENSE-brand.txt,
+which is not an open-source license and requires forks to remove them.
+assets/app-icon/ holds the upstream WordCraft application icons.
+
+  docs/brand/LICENSE-brand.txt
+  docs/brand/artcraft-logo.png
+  docs/brand/artcraft-logo.svg
+  docs/brand/artcraft-logo-white.png
+  docs/brand/artcraft-logo-white.svg
+  docs/brand/artcraft-mark.png
+  docs/brand/artcraft-mark.svg
+  docs/brand/artcraft-mark-black.png
+  docs/brand/artcraft-mark-black.svg
+  assets/app-icon/README.md
+  assets/app-icon/nightly-provenance.json
+  assets/app-icon/wordcraft.svg
+  assets/app-icon/wordcraft.ico
+  assets/app-icon/wordcraft.icns
+  assets/app-icon/wordcraft-1024.png
+  assets/app-icon/wordcraft-macos-512.png
+  assets/app-icon/wordcraft-nightly.png
+  assets/app-icon/wordcraft-nightly.ico
+  assets/app-icon/wordcraft-nightly.icns
+  assets/app-icon/wordcraft-nightly-1024.png
+  assets/app-icon/hicolor/16x16/apps/ai.storyteller.wordcraft.png
+  assets/app-icon/hicolor/24x24/apps/ai.storyteller.wordcraft.png
+  assets/app-icon/hicolor/32x32/apps/ai.storyteller.wordcraft.png
+  assets/app-icon/hicolor/48x48/apps/ai.storyteller.wordcraft.png
+  assets/app-icon/hicolor/64x64/apps/ai.storyteller.wordcraft.png
+  assets/app-icon/hicolor/128x128/apps/ai.storyteller.wordcraft.png
+  assets/app-icon/hicolor/256x256/apps/ai.storyteller.wordcraft.png
+  assets/app-icon/hicolor/512x512/apps/ai.storyteller.wordcraft.png
+  assets/app-icon/hicolor/scalable/apps/ai.storyteller.wordcraft.svg
+
+Bundled fonts and other third-party assets
+------------------------------------------
+Per-file authors, sources and licenses are preserved verbatim in NOTICE and
+ATTRIBUTION.md.

@@ -1,0 +1,76 @@
+name: Quant CI
+
+# Fork-level checks for QuantWord: the repository manifest, the required license
+# and notice files, and a workspace type check.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quant-ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  manifest-and-notices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate REPO_MANIFEST.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'EOF'
+          import json, sys
+          m = json.load(open("REPO_MANIFEST.json", encoding="utf-8"))
+          required = ["schemaVersion", "name", "displayName", "description", "bundleId", "suite", "owner", "upstreams"]
+          missing = [k for k in required if k not in m]
+          if missing:
+              sys.exit(f"REPO_MANIFEST.json is missing: {', '.join(missing)}")
+          if not isinstance(m["upstreams"], list) or not m["upstreams"]:
+              sys.exit("REPO_MANIFEST.json: upstreams must be a non-empty list")
+          for u in m["upstreams"]:
+              for k in ("repo", "license", "pattern"):
+                  if k not in u:
+                      sys.exit(f"REPO_MANIFEST.json: upstream entry missing {k}: {u}")
+          print("REPO_MANIFEST.json OK")
+          EOF
+      - name: Check required license and notice files
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=0
+          for f in LICENSE-MIT LICENSE-APACHE NOTICE NOTICES.txt; do
+            if [ ! -s "$f" ]; then
+              echo "::error file=$f::required file is missing or empty"
+              status=1
+            fi
+          done
+          exit "$status"
+
+  cargo-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the system libraries the GUI links
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgtk-3-dev libfontconfig1-dev libfreetype-dev
+      - name: Check out craft-fonts
+        uses: storytold/craft-common-actions/actions/checkout-craft-fonts@main
+        with:
+          # Same craft-fonts commit as ci.yml and release.yml.
+          ref: b076417b5880bd4154bd22f00695b1d28c6bea83
+      - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
+        with:
+          toolchain: stable
+      - name: cargo check
+        run: cargo check --workspace --locked

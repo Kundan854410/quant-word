@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "quant-word",
+  "displayName": "QuantWord",
+  "description": "QuantWord: native and WebAssembly word processor in the QuantCooks Suite",
+  "bundleId": "in.quantrinity.quantword",
+  "suite": "QuantCooks",
+  "owner": "Quantrinity",
+  "upstreams": [
+    {
+      "repo": "storytold/wordcraft",
+      "license": "MIT OR Apache-2.0",
+      "pattern": "hard-ui-fork"
+    },
+    {
+      "repo": "storytold/craft-libs",
+      "fork": "quantrinitylab/quant-cooks-libs",
+      "license": "MIT OR Apache-2.0",
+      "pattern": "dependency-fork"
+    }
+  ]
+}

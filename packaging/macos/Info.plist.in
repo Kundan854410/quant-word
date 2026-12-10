@@ -45,13 +45,13 @@
     <string>zh-Hant</string>
   </array>
   <key>CFBundleDisplayName</key>
-  <string>WordCraft</string>
+  <string>QuantWord</string>
   <key>CFBundleName</key>
-  <string>WordCraft</string>
+  <string>QuantWord</string>
   <key>CFBundleExecutable</key>
   <string>WordCraft</string>
   <key>CFBundleIdentifier</key>
-  <string>ai.storyteller.wordcraft</string>
+  <string>in.quantrinity.quantword</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundlePackageType</key>
